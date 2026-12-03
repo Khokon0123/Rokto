@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useT } from "@/components/LocaleProvider";
 import PartnerStrip from "@/components/PartnerStrip";
-import { ORGS, PARTNERS } from "@/config/app";
+import { PARTNERS } from "@/config/app";
 
 /** Section radius matches the action cards; the shared `cardClass` is left alone for other pages. */
 const panel = "rounded-[18px] border border-line bg-surface p-6";
@@ -89,31 +88,6 @@ export default function HomeInfo() {
         <h3 className="mt-4 text-lg font-bold text-ink">{t.eligibility.whoTitle}</h3>
         <p className="mt-1 text-base leading-relaxed text-muted">{t.eligibility.whoBody}</p>
         */}
-      </section>
-
-      {/* Partner credits, above the recover card. The site footer still credits them on every
-          other page; this is the homepage's own, larger treatment. */}
-      <section aria-labelledby="run-by" className="text-center">
-        <p className={eyebrow} id="run-by">
-          {t.footer.poweredBy.replace("{org}", "").replace(/[:：]\s*$/, "").trim()}
-        </p>
-        <ul className="mt-4 flex flex-wrap items-center justify-center gap-3">
-          {ORGS.map((org) => (
-            <li key={org.name}>
-              <a
-                href={org.url ?? undefined}
-                target={org.url ? "_blank" : undefined}
-                rel={org.url ? "noopener noreferrer" : undefined}
-                className="flex min-h-14 items-center gap-3 rounded-[14px] border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink hover:border-accent"
-              >
-                {org.logo && (
-                  <Image src={org.logo} alt="" width={72} height={72} className="h-9 w-9 rounded-full" />
-                )}
-                <span>{org.name}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* Blood banks and hospitals we work with. Renders nothing until PARTNERS has someone in
